@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Green Garden – planter, blomster og grøn inspiration.">
+  <title>Green Garden | Grøn inspiration til dit hjem</title>
+  <style>
+    :root {
+      --forest: #244b37;
+      --forest-dark: #183728;
+      --sage: #e8eee8;
+      --cream: #faf9f5;
+      --ink: #243128;
+      --muted: #68746b;
+      --white: #fff;
+      --line: #e4e9e3;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      background: var(--forest-dark);
+      color: #f5f7f2;
+      text-align: center;
+      padding: 9px 16px;
+      font-size: 13px;
+      letter-spacing: .04em;
+    }
+    header {
+      background: rgba(250,249,245,.96);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .nav {
+      max-width: 1120px;
+      margin: auto;
+      padding: 17px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--forest);
+      font-weight: 700;
+      letter-spacing: .08em;
+      font-size: 17px;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+    }
+    .nav-links { display: flex; gap: 26px; font-size: 14px; color: #48564b; }
+    .nav-links a:hover { color: var(--forest); }
+    .hero {
+      max-width: 1120px;
+      margin: auto;
+      padding: 78px 24px 70px;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 54px;
+      align-items: center;
+    }
+    .eyebrow {
+      color: #64806b;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--forest-dark);
+      font-size: clamp(42px, 5vw, 66px);
+      line-height: 1.04;
+      font-weight: 400;
+      margin: 16px 0 20px;
+      letter-spacing: -.035em;
+    }
+    .hero p { color: var(--muted); max-width: 480px; font-size: 17px; }
+    .button {
+      display: inline-block;
+      margin-top: 20px;
+      background: var(--forest);
+      color: white;
+      border-radius: 3px;
+      padding: 13px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .button:hover { background: var(--forest-dark); transform: translateY(-1px); }
+  .hero-art {
+  height: 370px;
+  min-height: 370px;
+  border-radius: 48% 48% 8px 8px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255,255,255,.62), transparent 44%),
+    linear-gradient(145deg, #dce8d9, #a9bea9 55%, #718e75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}.hero-image{
+  width: 100%;
+  height: 100%;
+  min-height: 370px;
+  object-fit: cover;
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+    .hero-art:before, .hero-art:after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 240px;
+      border-radius: 100% 0 100% 0;
+      background: rgba(36,75,55,.18);
+      transform: rotate(-32deg);
+    }
+    .hero-art:before { left: 12%; bottom: -34px; }
+    .hero-art:after { right: 9%; top: -25px; transform: rotate(48deg); background: rgba(255,255,255,.2); }
+    .plant-illustration { position: relative; z-index: 1; font-size: clamp(115px, 17vw, 190px); filter: drop-shadow(0 16px 12px rgba(30,55,37,.16)); }
+    .intro {
+      background: var(--white);
+      padding: 58px 24px;
+      text-align: center;
+    }
+    .intro h2, .section-heading {
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--forest-dark);
+      font-weight: 400;
+      font-size: clamp(30px, 3.5vw, 42px);
+      margin: 8px 0 12px;
+    }
+    .intro p { max-width: 620px; margin: auto; color: var(--muted); }
+    .section {
+      max-width: 1120px;
+      margin: auto;
+      padding: 70px 24px;
+    }
+    .section-top { text-align: center; margin-bottom: 34px; }
+    .section-top p { color: var(--muted); margin: 0; }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+   .product {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 14px 14px 20px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.09);
+}    .product-art {
+      height: 190px;
+      display: grid;
+      place-items: center;
+      background: var(--sage);
+      font-size: 76px;
+    } .product-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px;
+} .product h3 { margin: 17px 4px 3px; font-family: Georgia, serif; font-size: 22px; font-weight: 400; color: var(--forest-dark); }
+    .product p { margin: 0 4px; color: var(--muted); font-size: 14px; }
+    .price { display: block; margin: 13px 4px 0; font-weight: 700; color: var(--forest); }
+    .services-wrap { background: var(--sage); }
+    .services {
+      max-width: 1120px;
+      margin: auto;
+      padding: 62px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .services p { color: var(--muted); }
+    .service-list { display: grid; gap: 15px; }
+    .service {
+      background: rgba(255,255,255,.75);
+      padding: 17px 19px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .service-icon { color: var(--forest); font-size: 21px; }
+    .service strong { display: block; color: var(--forest-dark); }
+    .service span:last-child { color: var(--muted); font-size: 14px; }
+    .hours {
+      background: white;
+      padding: 60px 24px;
+    }
+    .hours-inner {
+      max-width: 680px;
+      margin: auto;
+      text-align: center;
+    }
+    .hours-table { margin: 25px auto 0; max-width: 440px; text-align: left; }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 11px 2px;
+      border-bottom: 1px solid var(--line);
+      color: #4f5c52;
+    }
+    .hours-row strong { color: var(--forest-dark); }
+    footer {
+      background: var(--forest-dark);
+      color: #eef2ed;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 13px;
+    }
+    footer p { margin: 5px 0; color: #cbd7cd; }
+    @media (max-width: 760px) {
+      .nav { padding: 14px 18px; }
+      .nav-links { gap: 13px; font-size: 12px; }
+      .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 52px; }
+      .hero-art { min-height: 280px; }
+      .products { grid-template-columns: 1fr; }
+      .product-art { height: 160px; }
+      .services { grid-template-columns: 1fr; gap: 25px; }
+    }
+    @media (max-width: 430px) {
+      .nav-links { gap: 9px; }
+      .nav-links a { font-size: 11px; }
+      .brand { font-size: 14px; }
+      .brand-mark { width: 31px; height: 31px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Grøn inspiration til hjemmet og hverdagen</div>
+  <header>
+    <nav class="nav" aria-label="Hovedmenu">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">❧</span>
+        <span>GREEN GARDEN</span>
+      </a>
+      <div class="nav-links">
+        <a href="#produkter">Produkter</a>
+        <a href="#service">Services</a>
+        <a href="#aabningstider">Åbningstider</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Velkommen til Green Garden</div>
+        <h1>Natur, skønhed og inspiration til dit hjem.</h1>
+        <p>Find inspiration til dit hjem med planter, blomster og enkel grøn glæde. Vi hjælper dig gerne med at finde det rette.</p>
+        <a class="button" href="#produkter">Se vores produkter</a>
+      </div>
+    <div class="hero-art">
+  <img
+    class="hero-image"
+    src="https://www.bijouteriedeperles.fr/data/ambiance-interieure-suedoise-lagom.jpg"
+    alt="Lys skandinavisk stue med grønne planter">
+</div>
+</section>
+    <section class="intro">
+      <div class="eyebrow">Små grønne øjeblikke</div>
+      <h2>Et grønnere hjem starter her</h2>
+      <p>Uanset om du leder efter en ny plante eller en buket til en særlig anledning, står Green Garden klar med inspiration og vejledning.</p>
+    </section>
+
+    <section class="section" id="produkter">
+      <div class="section-top">
+        <div class="eyebrow">Udvalgt til dig</div>
+        <h2 class="section-heading">Populære produkter</h2>
+        <p>Et lille udvalg fra Green Garden.</p>
+      </div>
+      <div class="products">
+        <article class="product">
+          <img class="product-image" src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=600" alt="Grøn stueplante">         
+ <h3>Grøn stueplante</h3>
+          <p>En fin plante, der giver hjemmet et grønt pust.</p>
+          <span class="price">89 kr.</span>
+        </article>
+        <article class="product">
+        <img class="product-image" src="blomsterpotte.png" alt="Beige keramisk blomsterpotte">       
+ <h3>Blomsterpotte</h3>
+          <p>En enkel potte til dine yndlingsplanter.</p>
+          <span class="price">59 kr.</span>
+        </article>
+        <article class="product">
+        <img class="product-image" src="https://flowers.ua/images/Flowers/articles/745-img-1.jpg" alt="Stor farverig buket blomster">
+          <h3>Buket blomster</h3>
+          <p>En buket, der spreder glæde i hverdagen.</p>
+          <span class="price">149 kr.</span>
+        </article>
+      </div>
+    </section>
+
+    <div class="services-wrap" id="service">
+      <section class="services">
+        <div>
+          <div class="eyebrow">Vi hjælper dig gerne</div>
+          <h2 class="section-heading">Mere end bare planter</h2>
+          <p>Har du spørgsmål om, hvilken plante der passer til dit hjem? Green Garden tilbyder gratis plantevejledning, så du kan komme godt i gang.</p>
+        </div>
+        <div class="service-list">
+          <div class="service">
+            <span class="service-icon" aria-hidden="true">✿</span>
+            <div><strong>Gratis plantevejledning</strong><span>Få hjælp til at vælge en plante.</span></div>
+          </div>
+          <div class="service">
+            <span class="service-icon" aria-hidden="true">☘</span>
+            <div><strong>Inspiration til hjemmet</strong><span>Find grønne idéer til dine rum.</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="hours" id="aabningstider">
+      <div class="hours-inner">
+        <div class="eyebrow">Kig forbi</div>
+        <h2 class="section-heading">Åbningstider</h2>
+        <div class="hours-table">
+          <div class="hours-row"><span>Mandag – fredag</span><strong>10.00 – 18.00</strong></div>
+          <div class="hours-row"><span>Lørdag</span><strong>10.00 – 15.00</strong></div>
+          <div class="hours-row"><span>Søndag</span><strong>Lukket</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>GREEN GARDEN</strong>
+    <p>En demo-hjemmeside til chatbotprojektet Green Garden.</p>
+    <p>Produkter, priser og åbningstider er fiktive demooplysninger.</p>
+  </footer>
+
+  
+    <script src="https://cdn.botpress.cloud/webchat/v3.7/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2026/12/25/18/20261225181806-1W1HWYF4.js" defer></script>
+    
+</body>
+</html>
