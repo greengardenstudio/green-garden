@@ -4,24 +4,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Chatbot Studio – professionelle AI-chatbots til virksomheder.">
-  <title>Chatbot Studio | AI-løsninger til virksomheder</title>
+  <meta name="description" content="Chatbot Studio skaber intelligente AI-chatbots til moderne virksomheder.">
+  <title>Chatbot Studio | AI & Digital kundeservice</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --navy: #101923;
+      --navy-light: #182634;
+      --cream: #f3efe7;
+      --white: #fffdf9;
+      --gold: #c5a878;
+      --muted: #9da9b2;
+    }
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-    }
-
-    :root {
-      --background: #101923;
-      --surface: #172431;
-      --text: #f5f2eb;
-      --muted: #aab4bd;
-      --green: #78977b;
-      --burgundy: #9b5364;
-      --gold: #c9ad7c;
     }
 
     html {
@@ -29,9 +32,9 @@
     }
 
     body {
-      background: var(--background);
-      color: var(--text);
-      font-family: Arial, sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
       line-height: 1.6;
     }
 
@@ -41,67 +44,89 @@
     }
 
     .container {
-      width: min(1120px, 90%);
+      width: min(1160px, 88%);
       margin: auto;
     }
 
     header {
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,.09);
     }
 
     nav {
-      min-height: 82px;
+      height: 86px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
     .brand {
-      font-size: 19px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
       font-weight: 700;
       letter-spacing: 2px;
     }
 
-    .brand span {
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--gold);
       color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
     }
 
     .nav-link {
-      color: var(--muted);
-      font-size: 14px;
-      transition: 0.2s;
+      color: #d6dce0;
+      font-size: 13px;
+      transition: color .25s;
     }
 
     .nav-link:hover {
-      color: white;
+      color: var(--gold);
     }
 
     .hero {
-      min-height: 510px;
-      display: flex;
+      min-height: 580px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 90px 0;
-      background:
-        radial-gradient(ellipse at 50% 20%, rgba(120,151,123,0.17), transparent 55%);
+      gap: 65px;
+      padding: 90px 0 105px;
     }
 
     .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       color: var(--gold);
-      font-size: 12px;
-      letter-spacing: 4px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      font-weight: 700;
       text-transform: uppercase;
-      margin-bottom: 22px;
+      margin-bottom: 27px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
     }
 
     h1 {
-      font-family: Georgia, serif;
-      font-size: clamp(42px, 7vw, 72px);
+      font-size: clamp(43px, 5.3vw, 69px);
       line-height: 1.12;
-      font-weight: 400;
-      max-width: 850px;
-      margin: 0 auto 24px;
+      letter-spacing: -1.5px;
+      max-width: 650px;
     }
 
     h1 span {
@@ -109,210 +134,421 @@
       font-style: italic;
     }
 
-    .hero p {
-      max-width: 590px;
-      margin: auto;
-      color: var(--muted);
-      font-size: 17px;
+    .hero-description {
+      color: #b6c0c8;
+      max-width: 490px;
+      font-size: 15px;
+      margin: 27px 0 34px;
+      line-height: 1.9;
     }
 
-    .hero-button {
-      display: inline-block;
-      margin-top: 34px;
-      padding: 14px 27px;
-      border: 1px solid var(--gold);
-      color: var(--text);
-      font-size: 13px;
-      letter-spacing: 1px;
-      transition: 0.25s;
-    }
-
-    .hero-button:hover {
+    .primary-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+      padding: 15px 21px;
       background: var(--gold);
-      color: #101923;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13px;
+      transition: .25s;
+    }
+
+    .primary-button:hover {
+      background: #e0c89f;
+      transform: translateY(-3px);
+    }
+
+    .primary-button span {
+      font-size: 19px;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 355px;
+      display: grid;
+      place-items: center;
+    }
+
+    .visual-glow {
+      position: absolute;
+      width: 290px;
+      height: 290px;
+      background: rgba(197,168,120,.12);
+      filter: blur(75px);
+      border-radius: 50%;
+    }
+
+    .interface {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      background: #f7f4ed;
+      color: #202a32;
+      padding: 23px;
+      border-radius: 5px;
+      box-shadow: 0 25px 80px rgba(0,0,0,.3);
+      transform: rotate(2deg);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(2deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+    }
+
+    .interface-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e6e1d7;
+      padding-bottom: 17px;
+      margin-bottom: 20px;
+    }
+
+    .interface-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+    }
+
+    .online {
+      color: #477a58;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .chat-message {
+      background: #e9e5db;
+      padding: 13px 15px;
+      border-radius: 4px 13px 13px 13px;
+      font-size: 12px;
+      max-width: 90%;
+      margin-bottom: 15px;
+    }
+
+    .chat-reply {
+      background: #243746;
+      color: white;
+      padding: 13px 15px;
+      border-radius: 13px 4px 13px 13px;
+      font-size: 12px;
+      max-width: 90%;
+      margin-left: auto;
+      margin-bottom: 15px;
+    }
+
+    .chat-input {
+      border: 1px solid #ded9ce;
+      color: #92918a;
+      padding: 12px;
+      font-size: 11px;
+      margin-top: 20px;
+    }
+
+    .floating-label {
+      position: absolute;
+      right: -15px;
+      bottom: 13px;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 12px 18px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+    }
+
+    .intro-strip {
+      background: #182633;
+      border-top: 1px solid rgba(255,255,255,.08);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      padding: 25px 0;
+    }
+
+    .strip-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .strip-item {
+      color: #c1cbd2;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .strip-item span {
+      color: var(--gold);
+      margin-right: 9px;
     }
 
     .projects {
-      padding: 55px 0 110px;
+      padding: 110px 0 120px;
+      background: var(--cream);
+      color: var(--navy);
     }
 
     .section-heading {
-      text-align: center;
-      margin-bottom: 45px;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 48px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 15px;
     }
 
     .section-heading h2 {
-      font-family: Georgia, serif;
-      font-size: 36px;
-      font-weight: 400;
-      margin-bottom: 10px;
+      font-size: clamp(36px, 4vw, 49px);
+      line-height: 1.15;
     }
 
-    .section-heading p {
-      color: var(--muted);
-      font-size: 14px;
+    .section-description {
+      color: #68727a;
+      max-width: 340px;
+      font-size: 13px;
+      line-height: 1.9;
     }
 
     .project-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
+      grid-template-columns: 1fr 1fr;
+      gap: 27px;
     }
 
     .project-card {
+      background: var(--white);
+      border: 1px solid #e5dfd4;
       overflow: hidden;
-      background: var(--surface);
-      border: 1px solid rgba(255,255,255,0.09);
-      transition: transform 0.25s, border-color 0.25s;
+      transition: transform .3s, box-shadow .3s;
     }
 
     .project-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(201,173,124,0.55);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 45px rgba(23,35,43,.12);
     }
 
     .project-art {
-      height: 245px;
+      min-height: 275px;
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
       overflow: hidden;
     }
 
     .garden-art {
       background:
-        radial-gradient(circle at 50% 50%, rgba(120,151,123,0.35), transparent 50%),
-        linear-gradient(135deg, #263d35, #172b29);
+        radial-gradient(ellipse at 70% 30%, rgba(181,205,149,.4), transparent 40%),
+        linear-gradient(135deg, #193c34, #52715a);
     }
 
     .bistro-art {
       background:
-        radial-gradient(circle at 50% 50%, rgba(155,83,100,0.4), transparent 50%),
-        linear-gradient(135deg, #482a35, #251c27);
+        radial-gradient(ellipse at 75% 25%, rgba(198,151,108,.3), transparent 42%),
+        linear-gradient(135deg, #44252c, #873f48);
     }
 
     .art-circle {
-      width: 145px;
-      height: 145px;
-      border: 1px solid rgba(255,255,255,0.55);
+      width: 155px;
+      height: 155px;
+      border: 1px solid rgba(255,255,255,.55);
+      outline: 1px solid rgba(255,255,255,.22);
+      outline-offset: 9px;
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .art-circle::before {
-      content: "";
-      position: absolute;
-      inset: 9px;
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 50%;
-    }
-
-    .art-symbol {
-      font-family: Georgia, serif;
-      font-size: 66px;
+      display: grid;
+      place-items: center;
+      color: #fffaf0;
+      font-family: 'Playfair Display', serif;
+      font-size: 76px;
       font-style: italic;
-      color: #f3eadc;
+      transition: transform .5s;
     }
 
-    .art-label {
+    .project-card:hover .art-circle {
+      transform: scale(1.07) rotate(-5deg);
+    }
+
+    .art-caption {
       position: absolute;
-      bottom: 20px;
+      left: 25px;
+      bottom: 23px;
+      color: rgba(255,255,255,.8);
       font-size: 10px;
-      letter-spacing: 4px;
-      color: rgba(255,255,255,0.75);
+      letter-spacing: 2px;
     }
 
     .project-content {
-      padding: 27px;
+      padding: 29px 30px 32px;
     }
 
     .project-category {
-      color: var(--gold);
+      color: #927b58;
       font-size: 10px;
-      letter-spacing: 3px;
+      font-weight: 700;
+      letter-spacing: 2px;
       text-transform: uppercase;
     }
 
     .project-content h3 {
-      font-family: Georgia, serif;
-      font-size: 29px;
-      font-weight: 400;
-      margin: 8px 0 10px;
+      font-size: 31px;
+      margin: 9px 0 12px;
     }
 
     .project-content p {
-      color: var(--muted);
-      font-size: 14px;
-      min-height: 48px;
+      color: #69747b;
+      font-size: 13px;
+      line-height: 1.85;
+      min-height: 72px;
     }
 
     .project-link {
-      display: inline-block;
-      margin-top: 22px;
-      padding-bottom: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      color: #263d49;
       border-bottom: 1px solid var(--gold);
+      padding-bottom: 7px;
+      margin-top: 24px;
       font-size: 12px;
-      letter-spacing: 1px;
-      transition: 0.2s;
+      font-weight: 700;
+      transition: gap .25s;
     }
 
     .project-link:hover {
-      color: var(--gold);
+      gap: 23px;
     }
 
     .about {
-      padding: 75px 0;
+      padding: 105px 0;
       text-align: center;
-      background: #14212c;
-      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .about .eyebrow {
+      justify-content: center;
     }
 
     .about h2 {
-      font-family: Georgia, serif;
-      font-size: 34px;
-      font-weight: 400;
-      margin-bottom: 15px;
+      font-size: clamp(35px, 4vw, 48px);
+      max-width: 700px;
+      margin: 0 auto 23px;
+      line-height: 1.2;
+    }
+
+    .about h2 span {
+      color: var(--gold);
+      font-style: italic;
     }
 
     .about p {
+      color: #aeb9c1;
       max-width: 620px;
       margin: auto;
-      color: var(--muted);
-      font-size: 15px;
+      font-size: 14px;
+      line-height: 1.9;
     }
 
     footer {
-      padding: 28px 0;
-      text-align: center;
-      color: #7e8b95;
-      font-size: 12px;
-      letter-spacing: 1px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding: 27px 0;
     }
 
-    @media (max-width: 700px) {
-      nav {
-        min-height: 70px;
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      color: #8d9ba5;
+      font-size: 11px;
+    }
+
+    .footer-brand {
+      color: var(--gold);
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 75px 0 85px;
+        gap: 45px;
       }
 
-      .brand {
-        font-size: 15px;
+      .hero-visual {
+        min-height: 330px;
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .section-description {
+        margin-top: 20px;
       }
 
       .project-grid {
         grid-template-columns: 1fr;
       }
 
-      .hero {
-        min-height: 450px;
-        padding: 70px 0;
+      .projects {
+        padding: 80px 0;
       }
 
-      .project-art {
-        height: 220px;
+      .strip-content {
+        justify-content: center;
+      }
+
+      .strip-item {
+        font-size: 9px;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .container {
+        width: 90%;
+      }
+
+      nav {
+        height: 72px;
+      }
+
+      .brand {
+        font-size: 12px;
+      }
+
+      .nav-link {
+        font-size: 11px;
+      }
+
+      .interface {
+        padding: 18px;
+      }
+
+      .floating-label {
+        right: -5px;
+      }
+
+      .project-content {
+        padding: 25px 22px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
       }
     }
   </style>
@@ -323,81 +559,111 @@
   <header>
     <div class="container">
       <nav>
-        <a href="index.html" class="brand">CHATBOT <span>STUDIO</span></a>
-        <a href="#projects" class="nav-link">Vores demoer ↓</a>
+        <a href="#" class="brand">
+          <span class="brand-icon">C</span>
+          CHATBOT STUDIO
+        </a>
+        <a href="#demoer" class="nav-link">Udforsk demoer ↗</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container">
-        <div class="eyebrow">AI · Kundeservice · Innovation</div>
-
-        <h1>
-          En smartere måde at<br>
-          <span>hjælpe kunder på.</span>
-        </h1>
-
-        <p>
-          Vi skaber digitale kundeserviceoplevelser med AI-chatbots,
-          der hjælper virksomheder med at give kunderne hurtige og
-          professionelle svar.
+    <section class="container hero">
+      <div>
+        <div class="eyebrow">AI · Kundeservice · Digitale løsninger</div>
+        <h1>En smartere måde at hjælpe <span>kunder på.</span></h1>
+        <p class="hero-description">
+          Vi udforsker mulighederne med AI-chatbots, der gør digital kundeservice
+          mere tilgængelig, effektiv og professionel.
+          Oplev eksempler på løsninger til forskellige brancher.
         </p>
+        <a href="#demoer" class="primary-button">
+          Udforsk vores demoer <span>↗</span>
+        </a>
+      </div>
 
-        <a href="#projects" class="hero-button">UDFORSK VORES DEMOER</a>
+      <div class="hero-visual">
+        <div class="visual-glow"></div>
+        <div class="interface">
+          <div class="interface-top">
+            <div class="interface-brand">Digital Assistant</div>
+            <div class="online">● ONLINE</div>
+          </div>
+          <div class="chat-message">
+            Hej! Velkommen. Hvad kan jeg hjælpe dig med i dag?
+          </div>
+          <div class="chat-reply">
+            Jeg vil gerne vide mere om jeres produkter.
+          </div>
+          <div class="chat-message">
+            Selvfølgelig! Jeg hjælper dig gerne med at finde den information, du søger.
+          </div>
+          <div class="chat-input">Skriv en besked...</div>
+        </div>
+        <div class="floating-label">AI · CUSTOMER EXPERIENCE</div>
       </div>
     </section>
 
-    <section class="projects" id="projects">
-      <div class="container">
+    <section class="intro-strip">
+      <div class="container strip-content">
+        <div class="strip-item"><span>✦</span> Intelligent kundeservice</div>
+        <div class="strip-item"><span>✦</span> Tilpasset forskellige brancher</div>
+        <div class="strip-item"><span>✦</span> Digitale oplevelser</div>
+      </div>
+    </section>
 
+    <section class="projects" id="demoer">
+      <div class="container">
         <div class="section-heading">
-          <div class="eyebrow">Udvalgte projekter</div>
-          <h2>Oplev vores arbejde</h2>
-          <p>To forskellige virksomheder. To digitale kundeserviceoplevelser.</p>
+          <div>
+            <div class="eyebrow">Udvalgte projekter</div>
+            <h2>Se mulighederne<br>med AI.</h2>
+          </div>
+          <p class="section-description">
+            To forskellige brancher. To forskellige digitale oplevelser.
+            Udforsk, hvordan en AI-chatbot kan tilpasses virksomhedens behov.
+          </p>
         </div>
 
         <div class="project-grid">
 
           <article class="project-card">
-            <div class="project-art garden-art">
-              <div class="art-circle">
-                <span class="art-symbol">G</span>
+            <a href="green-garden.html" aria-label="Se Green Garden demoen">
+              <div class="project-art garden-art">
+                <div class="art-circle">G</div>
+                <div class="art-caption">NATURE · DESIGN · GARDEN</div>
               </div>
-              <div class="art-label">NATURE · DESIGN · GARDEN</div>
-            </div>
-
+            </a>
             <div class="project-content">
-              <div class="project-category">Plantebutik · Demo</div>
+              <div class="project-category">Havecenter · Demo</div>
               <h3>Green Garden</h3>
               <p>
-                En digital assistent til en plantebutik, der hjælper
-                kunder med produkter, priser og plantevejledning.
+                En AI-chatbot til et havecenter, der hjælper kunder med
+                spørgsmål om produkter, priser, åbningstider og plantevejledning.
               </p>
-              <a href="green-garden.html" class="project-link">
-                BESØG DEMOEN →
+              <a class="project-link" href="green-garden.html">
+                Oplev demoen <span>→</span>
               </a>
             </div>
           </article>
 
           <article class="project-card">
-            <div class="project-art bistro-art">
-              <div class="art-circle">
-                <span class="art-symbol">B</span>
+            <a href="bistro.html" aria-label="Se Bistro demoen">
+              <div class="project-art bistro-art">
+                <div class="art-circle">B</div>
+                <div class="art-caption">FOOD · SERVICE · EXPERIENCE</div>
               </div>
-              <div class="art-label">FOOD · SERVICE · EXPERIENCE</div>
-            </div>
-
+            </a>
             <div class="project-content">
               <div class="project-category">Restaurant · Demo</div>
               <h3>Bistro</h3>
               <p>
-                En digital restaurantassistent, der hjælper kunder
-                med menuen, priser, åbningstider og takeaway.
+                En AI-chatbot til en restaurant, der besvarer spørgsmål
+                om menuen, priser, åbningstider og takeaway.
               </p>
-              <a href="bistro.html" class="project-link">
-                BESØG DEMOEN →
+              <a class="project-link" href="bistro.html">
+                Oplev demoen <span>→</span>
               </a>
             </div>
           </article>
@@ -408,20 +674,26 @@
 
     <section class="about">
       <div class="container">
-        <div class="eyebrow">Chatbot Studio</div>
-        <h2>Personlig service. Digitalt.</h2>
+        <div class="eyebrow">Teknologi med et formål</div>
+        <h2>Digital kundeservice.<br><span>Nye muligheder.</span></h2>
         <p>
-          Vores mål er at gøre kundeservice mere tilgængelig
-          gennem brugervenlige og professionelle AI-løsninger.
-          Projekterne på denne side er demoer.
+          Chatbot Studio undersøger, hvordan moderne AI-teknologi kan
+          hjælpe virksomheder med at give kunder hurtig adgang til
+          relevant information og en bedre digital oplevelse.
+          Demoerne er eksempler på mulige løsninger.
         </p>
       </div>
     </section>
   </main>
 
   <footer>
-    © 2026 CHATBOT STUDIO · DEMO-PROJEKTER
+    <div class="container footer-content">
+      <div class="footer-brand">CHATBOT STUDIO</div>
+      <div>© 2026 Chatbot Studio · Demo-projekter</div>
+    </div>
   </footer>
 
 </body>
 </html>
+
+
