@@ -1,10 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="da">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chatbot Studio – professionelle AI-chatbots til virksomheder.">
   <title>Chatbot Studio | AI-løsninger til virksomheder</title>
-  <meta name="description" content="Se eksempler på professionelle AI-chatbots til virksomheder.">
+
   <style>
     * {
       margin: 0;
@@ -12,222 +14,305 @@
       box-sizing: border-box;
     }
 
+    :root {
+      --background: #101923;
+      --surface: #172431;
+      --text: #f5f2eb;
+      --muted: #aab4bd;
+      --green: #78977b;
+      --burgundy: #9b5364;
+      --gold: #c9ad7c;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
+      background: var(--background);
+      color: var(--text);
       font-family: Arial, sans-serif;
-      background: #f7f7f5;
-      color: #202b38;
       line-height: 1.6;
     }
 
-    header {
-      padding: 25px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #ffffff;
-      border-bottom: 1px solid #e8e8e5;
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    .logo {
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
       font-size: 19px;
       font-weight: 700;
       letter-spacing: 2px;
-      color: #18334c;
     }
 
-    nav a {
-      color: #445363;
-      text-decoration: none;
+    .brand span {
+      color: var(--gold);
+    }
+
+    .nav-link {
+      color: var(--muted);
       font-size: 14px;
+      transition: 0.2s;
     }
 
-    .hero {
-      text-align: center;
-      padding: 95px 20px 85px;
-      background: #18334c;
+    .nav-link:hover {
       color: white;
     }
 
-    .hero-label {
-      color: #c5d5e1;
-      font-size: 12px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 20px;
+    .hero {
+      min-height: 510px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 90px 0;
+      background:
+        radial-gradient(ellipse at 50% 20%, rgba(120,151,123,0.17), transparent 55%);
     }
 
-    .hero h1 {
-      font-size: clamp(34px, 5vw, 55px);
-      line-height: 1.15;
-      max-width: 800px;
-      margin: 0 auto 22px;
-      font-weight: 600;
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(42px, 7vw, 72px);
+      line-height: 1.12;
+      font-weight: 400;
+      max-width: 850px;
+      margin: 0 auto 24px;
+    }
+
+    h1 span {
+      color: var(--gold);
+      font-style: italic;
     }
 
     .hero p {
       max-width: 590px;
-      margin: 0 auto;
-      color: #d7e0e7;
+      margin: auto;
+      color: var(--muted);
       font-size: 17px;
     }
 
-    .section {
-      max-width: 1100px;
-      margin: auto;
-      padding: 75px 25px;
+    .hero-button {
+      display: inline-block;
+      margin-top: 34px;
+      padding: 14px 27px;
+      border: 1px solid var(--gold);
+      color: var(--text);
+      font-size: 13px;
+      letter-spacing: 1px;
+      transition: 0.25s;
+    }
+
+    .hero-button:hover {
+      background: var(--gold);
+      color: #101923;
+    }
+
+    .projects {
+      padding: 55px 0 110px;
     }
 
     .section-heading {
       text-align: center;
-      margin-bottom: 42px;
+      margin-bottom: 45px;
     }
 
     .section-heading h2 {
-      font-size: 31px;
-      color: #18334c;
+      font-family: Georgia, serif;
+      font-size: 36px;
+      font-weight: 400;
       margin-bottom: 10px;
     }
 
     .section-heading p {
-      color: #697582;
+      color: var(--muted);
+      font-size: 14px;
     }
 
-    .projects {
+    .project-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 28px;
     }
 
     .project-card {
-      background: white;
-      border: 1px solid #e8e8e5;
-      border-radius: 12px;
       overflow: hidden;
-      transition: transform 0.2s, box-shadow 0.2s;
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.09);
+      transition: transform 0.25s, border-color 0.25s;
     }
 
     .project-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 30px rgba(24, 51, 76, 0.09);
+      transform: translateY(-6px);
+      border-color: rgba(201,173,124,0.55);
     }
 
-    .project-top {
-      height: 190px;
+    .project-art {
+      height: 245px;
       display: flex;
-      justify-content: center;
       align-items: center;
-      color: white;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
     }
 
-    .garden-top {
-      background: #244b37;
+    .garden-art {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(120,151,123,0.35), transparent 50%),
+        linear-gradient(135deg, #263d35, #172b29);
     }
 
-    .bistro-top {
-      background: #7b263a;
+    .bistro-art {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(155,83,100,0.4), transparent 50%),
+        linear-gradient(135deg, #482a35, #251c27);
     }
 
-    .project-symbol {
-      font-size: 48px;
-      font-weight: 300;
-      border: 1px solid rgba(255,255,255,0.65);
-      width: 85px;
-      height: 85px;
+    .art-circle {
+      width: 145px;
+      height: 145px;
+      border: 1px solid rgba(255,255,255,0.55);
       border-radius: 50%;
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .art-circle::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 50%;
+    }
+
+    .art-symbol {
+      font-family: Georgia, serif;
+      font-size: 66px;
+      font-style: italic;
+      color: #f3eadc;
+    }
+
+    .art-label {
+      position: absolute;
+      bottom: 20px;
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: rgba(255,255,255,0.75);
     }
 
     .project-content {
-      padding: 28px;
+      padding: 27px;
     }
 
-    .project-type {
-      font-size: 11px;
+    .project-category {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      letter-spacing: 2px;
-      color: #89939d;
-      margin-bottom: 10px;
     }
 
     .project-content h3 {
-      font-size: 25px;
-      color: #18334c;
-      margin-bottom: 12px;
+      font-family: Georgia, serif;
+      font-size: 29px;
+      font-weight: 400;
+      margin: 8px 0 10px;
     }
 
     .project-content p {
-      color: #66717c;
-      font-size: 15px;
-      min-height: 72px;
-      margin-bottom: 22px;
-    }
-
-    .project-button {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 5px;
-      text-decoration: none;
-      color: white;
+      color: var(--muted);
       font-size: 14px;
-      font-weight: 600;
-      transition: opacity 0.2s;
+      min-height: 48px;
     }
 
-    .project-button:hover {
-      opacity: 0.85;
+    .project-link {
+      display: inline-block;
+      margin-top: 22px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--gold);
+      font-size: 12px;
+      letter-spacing: 1px;
+      transition: 0.2s;
     }
 
-    .garden-button {
-      background: #244b37;
-    }
-
-    .bistro-button {
-      background: #7b263a;
+    .project-link:hover {
+      color: var(--gold);
     }
 
     .about {
-      background: #edf0f2;
+      padding: 75px 0;
       text-align: center;
-      padding: 65px 20px;
+      background: #14212c;
+      border-top: 1px solid rgba(255,255,255,0.06);
     }
 
     .about h2 {
-      color: #18334c;
-      font-size: 27px;
+      font-family: Georgia, serif;
+      font-size: 34px;
+      font-weight: 400;
       margin-bottom: 15px;
     }
 
     .about p {
-      max-width: 650px;
+      max-width: 620px;
       margin: auto;
-      color: #66717c;
+      color: var(--muted);
+      font-size: 15px;
     }
 
     footer {
-      background: #18334c;
-      color: #d7e0e7;
+      padding: 28px 0;
       text-align: center;
-      padding: 25px 15px;
-      font-size: 13px;
+      color: #7e8b95;
+      font-size: 12px;
+      letter-spacing: 1px;
     }
 
     @media (max-width: 700px) {
-      header {
-        padding: 20px;
+      nav {
+        min-height: 70px;
       }
 
-      .projects {
+      .brand {
+        font-size: 15px;
+      }
+
+      .project-grid {
         grid-template-columns: 1fr;
       }
 
       .hero {
-        padding: 70px 20px;
+        min-height: 450px;
+        padding: 70px 0;
       }
 
-      .section {
-        padding: 55px 20px;
+      .project-art {
+        height: 220px;
       }
     }
   </style>
@@ -236,81 +321,106 @@
 <body>
 
   <header>
-    <div class="logo">CHATBOT STUDIO</div>
-    <nav>
-      <a href="#projekter">Vores demoer</a>
-    </nav>
+    <div class="container">
+      <nav>
+        <a href="index.html" class="brand">CHATBOT <span>STUDIO</span></a>
+        <a href="#projects" class="nav-link">Vores demoer ↓</a>
+      </nav>
+    </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-label">AI · Kundeservice · Digitale løsninger</div>
-    <h1>En smartere måde at hjælpe kunder på.</h1>
-    <p>
-      Se eksempler på AI-chatbots, der kan hjælpe virksomheder
-      med at besvare kundernes spørgsmål hurtigt og professionelt.
-    </p>
-  </section>
-
   <main>
-    <section class="section" id="projekter">
-      <div class="section-heading">
-        <h2>Udvalgte demoer</h2>
-        <p>To forskellige brancher. To eksempler på digital kundeservice.</p>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">AI · Kundeservice · Innovation</div>
+
+        <h1>
+          En smartere måde at<br>
+          <span>hjælpe kunder på.</span>
+        </h1>
+
+        <p>
+          Vi skaber digitale kundeserviceoplevelser med AI-chatbots,
+          der hjælper virksomheder med at give kunderne hurtige og
+          professionelle svar.
+        </p>
+
+        <a href="#projects" class="hero-button">UDFORSK VORES DEMOER</a>
       </div>
+    </section>
 
-      <div class="projects">
+    <section class="projects" id="projects">
+      <div class="container">
 
-        <article class="project-card">
-          <div class="project-top garden-top">
-            <div class="project-symbol">G</div>
-          </div>
-          <div class="project-content">
-            <div class="project-type">Havecenter · Demo</div>
-            <h3>Green Garden</h3>
-            <p>
-              En AI-chatbot til et havecenter, der kan hjælpe kunder
-              med spørgsmål om produkter, priser, åbningstider
-              og plantevejledning.
-            </p>
-            <a class="project-button garden-button" href="green-garden.html">
-              Se demoen →
-            </a>
-          </div>
-        </article>
+        <div class="section-heading">
+          <div class="eyebrow">Udvalgte projekter</div>
+          <h2>Oplev vores arbejde</h2>
+          <p>To forskellige virksomheder. To digitale kundeserviceoplevelser.</p>
+        </div>
 
-        <article class="project-card">
-          <div class="project-top bistro-top">
-            <div class="project-symbol">B</div>
-          </div>
-          <div class="project-content">
-            <div class="project-type">Restaurant · Demo</div>
-            <h3>Bistro</h3>
-            <p>
-              En AI-chatbot til en restaurant, der kan besvare
-              spørgsmål om menuen, priser, åbningstider
-              og takeaway.
-            </p>
-            <a class="project-button bistro-button" href="bistro.html">
-              Se demoen →
-            </a>
-          </div>
-        </article>
+        <div class="project-grid">
 
+          <article class="project-card">
+            <div class="project-art garden-art">
+              <div class="art-circle">
+                <span class="art-symbol">G</span>
+              </div>
+              <div class="art-label">NATURE · DESIGN · GARDEN</div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-category">Plantebutik · Demo</div>
+              <h3>Green Garden</h3>
+              <p>
+                En digital assistent til en plantebutik, der hjælper
+                kunder med produkter, priser og plantevejledning.
+              </p>
+              <a href="green-garden.html" class="project-link">
+                BESØG DEMOEN →
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-art bistro-art">
+              <div class="art-circle">
+                <span class="art-symbol">B</span>
+              </div>
+              <div class="art-label">FOOD · SERVICE · EXPERIENCE</div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-category">Restaurant · Demo</div>
+              <h3>Bistro</h3>
+              <p>
+                En digital restaurantassistent, der hjælper kunder
+                med menuen, priser, åbningstider og takeaway.
+              </p>
+              <a href="bistro.html" class="project-link">
+                BESØG DEMOEN →
+              </a>
+            </div>
+          </article>
+
+        </div>
       </div>
     </section>
 
     <section class="about">
-      <h2>Digital kundeservice med AI</h2>
-      <p>
-        Disse demoer viser, hvordan en chatbot kan tilpasses
-        forskellige virksomheders behov og give kunderne
-        hurtig adgang til relevant information.
-      </p>
+      <div class="container">
+        <div class="eyebrow">Chatbot Studio</div>
+        <h2>Personlig service. Digitalt.</h2>
+        <p>
+          Vores mål er at gøre kundeservice mere tilgængelig
+          gennem brugervenlige og professionelle AI-løsninger.
+          Projekterne på denne side er demoer.
+        </p>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>© 2026 Chatbot Studio · Demo-projekter</p>
+    © 2026 CHATBOT STUDIO · DEMO-PROJEKTER
   </footer>
 
 </body>
