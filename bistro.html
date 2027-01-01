@@ -415,14 +415,20 @@ footer p { margin: 7px; }
 </section>
 
 <footer>
-  <p>BISTRO</p>
-  <p>God mad, god service.</p>
-  <p>© 2026 Bistro · Demo-restaurant</p>
-</footer>
-
-<script src="https://cdn.botpress.cloud/webchat/v3.7/inject.js"></script>
-<script src="https://files.bpcontent.cloud/2026/12/30/19/20261230191421-VIENWQYZ.js" defer></script>
-</body>
-</html>
+ <script type="text/javascript">
+  (function(d, t) {
+      var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
+      v.onload = function() {
+        window.voiceflow.chat.load({
+          verify: { projectID: '6b37b26fa281b58eda6cddb1' },
+          url: 'https://general-runtime.voiceflow.com',
+          voice: {
+            url: 'https://runtime-api.voiceflow.com'
+          }
+        });
+      }
+      v.src = 'https://cdn.voiceflow.com/widget-next/bundle.mjs'; v.type = 'text/javascript'; s.parentNode.insertBefore(v, s);
+  })(document, 'script');
+</script>
 </body>
 </html>
